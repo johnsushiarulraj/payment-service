@@ -1,0 +1,33 @@
+spring:
+  profiles:
+    active: test
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    enabled: true
+  cloud:
+    stream:
+      function:
+        definition: paymentEventConsumer
+      bindings:
+        paymentEventConsumer-in-0:
+          destination: payment-events
+          group: test-group
+      kafka:
+        binder:
+          auto-create-topics: true
+
+aws:
+  region: us-east-1
+  s3:
+    bucket: payment-documents
+  sqs:
+    task-queue-url: http://localhost:4566/000000000000/payment-tasks
+
+logging:
+  level:
+    com.example.payment: DEBUG
+    org.testcontainers: WARN
+    com.github.dockerjava: WARN
